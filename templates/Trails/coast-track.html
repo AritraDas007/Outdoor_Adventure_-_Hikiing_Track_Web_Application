@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Coast Track</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Coast Track</h1>
+    <p>
+        <b>Difficulty:</b> Hard <br>
+        <b>Trail Type:</b> One-way / Coastal Bushwalk <br>
+        <b>Location: </b> Royal National Park, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/coast-track-02.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672"
+            height="378">
+    </figure>
+
+    <p> The Coast Track is a 26 km one-way journey between Bundeena and Otford, tracing the dramatic sea cliffs,
+        rainforests, and beaches of the Royal National Park. </p>
+    <p> This iconic trail is best done as an overnight hike or a long day walk for fit and experienced bushwalkers. </p>
+    <p> It features steep ascents and descents, creek crossings, and exposed sections, with highlights like Wedding Cake
+        Rock, Eagle Rock, and the Figure Eight Pools. </p>
+    <p> Camping is available at North Era for multi-day hikers, and water supplies should be carried in. </p>
+    <p> The best time to walk is during the cooler months from April to October, when the trail is less hot and wildlife
+        is more active. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>A rugged coastal masterpiece</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This trail is no joke — it’s long, challenging, and absolutely breathtaking. We did it over two days with a
+            night at North Era and it was unforgettable. Clifftop views, hidden beaches, and dramatic rock formations
+            everywhere. A must for experienced hikers!</p>
+        <p><i>- Mark W.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Epic hike, but not for the faint-hearted</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>We tackled the full 26 km in one day and it was intense! Incredible scenery and lots of variety, but the
+            constant ups and downs were tough. Bring heaps of water and be ready for changing weather. Definitely worth
+            the effort.</p>
+        <p><i>- Charles B.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>“One of Australia's best coastal walks”</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>From the moment we stepped onto the trail at Bundeena, we were surrounded by jaw-dropping scenery. Wedding
+            Cake Rock and Eagle Rock are even more impressive in person. We spotted wallabies and a lyrebird too.
+            Amazing experience.</p>
+        <p><i>- Liam K.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Beautiful but brutal</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>Spectacular views, but wow, this trail was harder than expected. Lots of rocky terrain and no easy way out
+            once you’re committed. Glad I did it, but I’ll plan better next time.</p>
+        <p><i>- Taylor K.</i>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

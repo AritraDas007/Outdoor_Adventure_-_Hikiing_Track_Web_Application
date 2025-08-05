@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Plateau Circuit Loop Trail</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Plateau Circuit Loop Trail</h1>
+    <p>
+        <b>Difficulty:</b> Morderate <br>
+        <b>Trail Type:</b> Loop / Shared Trail (Hiking & Cycling) <br>
+        <b>Location: </b> Border Ranged National Park, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/bindarri-aboriginal-culture-01.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail"
+            width="672" height="378">
+    </figure>
+
+    <p> The Plateau Circuit Loop Trail is a 7 km circuit that winds through the lush rainforests and eucalypt woodlands
+        of the Border Ranges National Park. This serene and scenic trail offers a peaceful journey through World
+        Heritage-listed Gondwana forests and elevated viewpoints. </p>
+    <p> Starting from the Brindle Creek Picnic Area, the trail loops around the plateau, providing a mix of shaded
+        forest floor paths and open ridge sections. Interpretive signs and lookouts enhance the experience for both
+        walkers and cyclists. </p>
+    <p> The loop is rated moderate and typically takes 2 to 3 hours to complete on foot or slightly less when cycling.
+        The trail is well-marked and includes short inclines and occasional uneven surfaces. </p>
+    <p> Highlights include sweeping views of the Tweed Valley, ancient Antarctic beech trees, and abundant birdlife
+        along the trail. </p>
+    <p> The trail is especially enjoyable in spring and autumn when temperatures are mild and the forest is alive with
+        seasonal blooms. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Peaceful forest escape</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This trail was such a relaxing experience. The rainforest sections are magical, especially with the sounds of
+            the birds. The views from the ridge were a great reward. Highly recommend doing it in the early morning.</p>
+        <p><i>- Jenna L.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Great mix of shade and views</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>We cycled the trail and loved the balance between cool forest and sunny open ridges. Some of the track is a
+            bit bumpy but manageable. Bring a camera—lots of great photo ops!</p>
+        <p><i>- Ryan K.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Nature at its best</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>We were blown away by the beauty of the ancient trees and dense forest. It felt like stepping back in time.
+            The loop is well signposted, and we barely saw anyone else on the trail. Pure serenity.</p>
+        <p><i>- Melissa T.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Lovely trail, a bit muddy in parts</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>We walked the loop after some recent rain and a few spots were muddy and slippery. Still beautiful though,
+            especially the beech trees. Just wear sturdy shoes and check conditions first.</p>
+        <p><i>- Luke P.</i></p>
+    </div>
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

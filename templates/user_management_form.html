@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  User Management Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>User Management</h1>
+  <form action="../index.html" method="post">
+    <!-- required minlength="3" maxlength="20" -->
+    <label for="username">Username:*</label><br />
+    <input type="text" id="username" name="username" placeholder="Enter username" /><br /><br />
+
+    <label for="status">User Status:*</label><br />
+    <select id="status" name="status">
+      <option value="" disabled selected>Select a status</option>
+      <option value="active">Active</option>
+      <option value="suspended">Suspended</option>
+      <option value="banned">Banned</option>
+    </select><br /><br />
+
+    <label for="reason">Reason for Suspension/Ban:</label><br />
+    <textarea id="reason" name="reason" rows="3" cols="50" placeholder="Enter reason"></textarea><br /><br />
+
+    <label for="admin-notes">Admin Notes:</label><br />
+    <textarea id="admin-notes" name="admin-notes" rows="3" cols="50" placeholder="Add any additional notes"></textarea><br /><br />
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+{% endblock %}

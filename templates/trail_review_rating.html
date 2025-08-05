@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Trail Review & Rating Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>Trail Review & Rating Form</h1>
+
+  <form action="../index.html" method="post">
+    <label for="trailName">Trail Name:</label><br />
+    <input type="text" id="trailName" name="trailName" placeholder="Enter the trail name" />
+    <span id="trailName-error" class="error"></span><br /><br />
+
+    <label for="rating">Rating (1 to 5):*</label><br />
+    <select id="rating" name="rating">
+      <option value="" selected disabled>Select</option>
+      <option value="1">★☆☆☆☆ (1)</option>
+      <option value="2">★★☆☆☆ (2)</option>
+      <option value="3">★★★☆☆ (3)</option>
+      <option value="4">★★★★☆ (4)</option>
+      <option value="5">★★★★★ (5)</option>
+    </select>
+    <span id="rating-error" class="error"></span><br /><br />
+
+    <label for="comment">Review Comment (optional):</label><br />
+    <textarea id="comment" name="comment" rows="4" cols="50" placeholder="Share your experience"></textarea><br /><br />
+    <span id="comment-limit" class="error"></span><br /><br />
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  {% endblock %}
+  
+  {% block script %}
+    <script src="{% static 'JS/trail_rating.js' %}"></script>
+  {% endblock %}
+  

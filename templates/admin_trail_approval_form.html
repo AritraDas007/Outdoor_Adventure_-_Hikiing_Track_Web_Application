@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Admin Trail Approval Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>Admin Trail Approval Form</h1>
+
+  <form id="adminApprovalForm" action="../index.html" method="POST">
+    <!-- action submits the form to the url -->
+
+    <label for="trailName">Trail Name:*</label><br />
+    <input type="text" id="trailName" name="trailName" required placeholder="Enter trail name" /><br /><br />
+    <!-- trail name (required) -->
+
+    <!--   this is for the admin to edit/correct submitted trail
+            Once we later add java and python the data will be auto inputted from the completed 
+            trail submission form  -->
+
+    <div>
+      <label for="location">Location:*</label><br />
+      <input type="text" id="location" name="location" placeholder="Enter location" required /><br /><br />
+
+      <label for="distance">Distance (km):*</label><br />
+      <input type="text" id="distance" name="distance" placeholder="Enter distance" required /><br /><br />
+
+      <label for="elevation">Elevation Gain (m):*</label><br />
+      <input type="text" id="elevation" name="elevation" placeholder="Enter elevation" required /><br /><br />
+
+      <label for="difficulty">Difficulty Level:*</label><br />
+      <select id="difficulty" name="difficulty" required>
+        <option value="" selected disabled>Select</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select><br /><br />
+
+      <label for="trailType">Trail Type:*</label><br />
+      <select id="trailType" name="trailType" required>
+        <option value="" selected disabled>Select</option>
+        <option>Loop</option>
+        <option>Out & Back</option>
+        <option>Point-to-Point</option>
+      </select><br /><br />
+
+      <label for="estimatedTime">Estimated Time:*</label><br />
+      <input type="text" id="estimatedTime" name="estimatedTime" required placeholder="Enter estimated" /><br /><br />
+
+      <label for="gps">GPS Coordinates:</label><br />
+      <input type="text" id="gps" name="gps" placeholder="Latitude, Longitude" /><br /><br />
+
+      <label for="startEnd">Trail Start / End Point:</label><br />
+      <input type="text" id="startEnd" name="startEnd" placeholder="Enter start and end points" /><br /><br />
+
+      <label for="conditions">Trail Conditions:</label><br />
+      <select id="conditions" name="conditions">
+        <option value="" selected disabled>Select</option>
+        <option>Muddy</option>
+        <option>Rocky</option>
+        <option>Icy</option>
+        <option>Snowy</option>
+        <option>Dry</option>
+        <option>Wet</option>
+        <option>Hilly</option>
+        <option>Steep</option>
+      </select><br /><br />
+
+      <label for="accessibility">Accessibility Information:</label><br />
+      <select id="accessibility" name="accessibility">
+        <option value="" selected disabled>Select</option>
+        <option>Wheelchair Accessible</option>
+        <option>Child-Friendly</option>
+        <option>Dog-Friendly</option>
+        <option>Permit Required</option>
+      </select><br /><br />
+
+      <label for="photos">Upload Photos:</label><br />
+      <input type="file" id="photos" name="photos" accept="image/*" multiple /><br /><br />
+
+      <label for="notes">User Notes:</label><br />
+      <textarea id="notes" name="notes" rows="4" cols="50" placeholder="Enter additoinal notes"></textarea><br /><br />
+    </div>
+    <label for="approvalStatus">Approval Status:*</label><br />
+    <select id="approvalStatus" name="approvalStatus" required>
+      <option value="">Pending</option>
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+    </select><br /><br />
+    <!-- approval status for the admin to choose -->
+    <!-- pending is selected as the form is pending till the admin chooses otherwise -->
+
+    <label for="adminComments">Admin Comments (optional):</label><br />
+    <textarea id="adminComments" name="adminComments" rows="5" cols="50" placeholder="Add comments here (optional)"></textarea><br /><br />
+    <!-- additional comments the admin can enter -->
+
+    <button type="submit">Submit</button>
+    <!-- submit button to send it to the server -->
+    <button type="reset">Reset</button>
+    <!-- reset button to clear the form -->
+  </form>
+{% endblock %}

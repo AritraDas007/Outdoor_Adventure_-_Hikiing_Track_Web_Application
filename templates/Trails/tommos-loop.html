@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tommos Loop and Rocky Ponds Cycling Loop</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Tommos Loop and Rocky Ponds Cycling Loop</h1>
+    <p>
+        <b>Difficulty:</b> Morderate <br>
+        <b>Trail Type:</b> One-way / Coastal Walk <br>
+        <b>Location: </b> Bouddi National Park, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/tommos-loop-and-rocky-ponds-cycling-route-02.jpg' %}" alt="Lockleys Pylong Walking Track"
+            width="672" height="378">
+    </figure>
+
+    <p> The Tommos Loop and Rocky Ponds Cycling Loop is a 21 km trail offering a thrilling mountain biking experience
+        through the scenic landscapes of Stromlo Forest Park. The trail features a mix of flowing descents, steady
+        climbs, and natural bushland views that make it both challenging and rewarding. </p>
+    <p> Starting near the main car park in Stromlo, the loop incorporates both singletrack and fire trails, weaving
+        through regenerating forest and open terrain. Riders can enjoy switchbacks, berms, and some rocky technical
+        sections along the way. </p>
+    <p> The loop is rated moderate and generally takes 1.5 to 2.5 hours to complete depending on skill level and pace.
+        It's a great trail for intermediate mountain bikers looking for variety in terrain. </p>
+    <p> Highlights include panoramic ridgeline views, shaded woodland sections, and access to other connecting trails
+        within the park. </p>
+    <p> Early mornings and late afternoons are best for cooler temperatures and quieter trail conditions. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Great variety and flow</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>One of the best loops I've done at Stromlo! There’s a good mix of climbs and fast descents, and the scenery
+            is top-notch. The berms and singletrack sections are super fun.</p>
+        <p><i>- James F.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Challenging but worth it</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>The trail has a few rocky spots that tested my skills, but overall it’s well maintained and enjoyable. Great
+            loop for intermediate riders who want a bit of everything.</p>
+        <p><i>- Sarah L.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Fun ride with epic views</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>I loved the ridgeline views and how the trail winds through the forest. Not too busy either, which made it
+            even better. Bring plenty of water — it's a decent workout!</p>
+        <p><i>- Leo M.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Perfect weekend ride</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Went out early Sunday and had an awesome time. Some of the climbs were tough, but the views and descents made
+            it totally worth it. Will definitely ride again.</p>
+        <p><i>- Nina R.</i></p>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

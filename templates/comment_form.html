@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Trail Comment Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>Leave a Comment or a Review of a Trail</h1>
+
+  <form id="commentFrom" action="../index.html" method="POST">
+    <!-- initiates the start of the form -->
+
+    <label for="trailName">Trail Name:</label><br />
+    <input type="text" id="trailName" name="trailName" required placeholder="Enter trail name" /><br /><br />
+    <!-- input field for the trial name with it being required -->
+
+    <label for="comment">Comment:</label><br />
+    <textarea id="comment" name="comment" rows="10" cols="50" required placeholder="Enter comment here"></textarea><br /><br />
+    <!-- input field for the users comment with it being required -->
+
+    <button type="submit">Submit</button>
+    <!-- submit button to send it to the server -->
+    <button type="reset">Reset</button>
+    <!-- reset button to clear the form -->
+  </form>
+{% endblock %}

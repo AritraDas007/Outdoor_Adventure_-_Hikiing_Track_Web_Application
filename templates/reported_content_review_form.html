@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Reported Content Review Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>Report Content</h1>
+
+  <form action="../index.html" method="post">
+    <label for="contentType">Reported Content Type:</label><br />
+    <select id="contentType" name="contentType">
+      <option value="" disabled selected>Select a content type</option>
+      <option value="trail">Trail</option>
+      <option value="review">Review</option>
+      <option value="comment">Comment</option>
+      <option value="user">User Profile</option>
+      <option value="other">Other</option>
+    </select><br /><br />
+
+    <label for="reportedContent">Reported Content:*</label><br />
+    <textarea id="reportedContent" name="reportedContent" rows="3" cols="50" placeholder="Enter reported content and description"></textarea><br /><br />
+
+    <label for="reportedContetImage">Attach Image:</label><br />
+    <input type="file" id="reportedContetImage" name="reportedContetImage" accept="image/*" /><br /><br />
+
+    <label for="reason">Reason for Report:*</label><br />
+    <select id="reason" name="reason">
+      <option value="" disabled selected>Select a reason</option>
+      <option value="inappropriate">Inappropriate Content</option>
+      <option value="spam">Spam</option>
+      <option value="offtopic">Off-topic</option>
+      <option value="other">Other</option>
+    </select><br /><br />
+
+    <label for="decision">Admin Decision:*</label><br />
+    <select id="decision" name="decision">
+      <option value="" disabled selected>Select an action</option>
+      <option value="remove">Remove</option>
+      <option value="retain">Retain</option>
+      <option value="noaction">No Action Required</option>
+    </select><br /><br />
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+{% endblock %}

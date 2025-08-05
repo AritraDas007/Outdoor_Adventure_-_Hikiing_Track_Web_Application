@@ -1,0 +1,104 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lockleys Pylon Walking Track</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Lockleys Pylon Walking Track</h1>
+    <p>
+        <b>Difficulty:</b> Morderate <br>
+        <b>Trail Type:</b> Bushwalk / Hiking <br>
+        <b>Location: </b> Blackheath, NSW, Australia​
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/lockleys-pylon-walking-track.avif' %}" alt="Lockleys Pylong Walking Track" width="672"
+            height="378">
+    </figure>
+
+    <p> The Lockleys Pylon walking track is a 7 km return hike that rewards walkers with breathtaking views over the
+        Grose Valley, Mount Banks, and the iconic Blue Gum Forest. It's a relatively secluded trail offering panoramic
+        vistas and a peaceful alpine heathland experience. </p>
+    <p> Starting from the end of Mount Hay Road (unpaved and best suited for 4WDs or cars with high clearance), the
+        track gently ascends through open woodland and windswept ridgelines before reaching the summit of Lockleys
+        Pylon. </p>
+    <p> The hike is graded as moderate, with some short climbs and uneven rocky surfaces, typically taking 2 to 3 hours
+        to complete. The well-defined path makes it suitable for hikers with a basic to moderate fitness level. </p>
+    <p> Highlights include sweeping views of Govetts Gorge, wildflowers in spring, and the striking contrast between
+        heathland and dramatic sandstone cliffs. </p>
+    <p> For the best experience, hike in the early morning or late afternoon for softer light and cooler temperatures.
+        Be sure to bring water and sun protection, as the track is mostly exposed. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Absolutely stunning views</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This walk exceeded my expectations. The views from the top are just epic — you can see all the way down Grose
+            Valley. We went around sunset and the light was incredible. The walk itself was gentle with a few rocky
+            bits. Highly recommended.</p>
+        <p><i>- Jenna L.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Hidden gem of the Blue Mountains</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Not as crowded as other tracks, which made it feel really special. The drive to the trailhead is rough, so go
+            prepared. Once you’re on the trail, it’s all open sky and amazing scenery. Great half-day hike.</p>
+        <p><i>- Marcus D.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Peaceful and rewarding</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This hike felt remote in the best way. We barely saw anyone else. The pylon summit gives you 360° views and
+            the air is so fresh. Bring water and a hat — there's no shade. Would absolutely do this again in spring to
+            see more wildflowers.</p>
+        <p><i>- Alison K.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Lovely hike but prepare your car</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>The hike was fantastic, but the road to the trailhead was a bit of a mission. We had a standard car and it
+            wasn’t easy. Still, the effort was worth it for the views. Just wish it was more accessible.</p>
+        <p><i>- Tom H.</i></p>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

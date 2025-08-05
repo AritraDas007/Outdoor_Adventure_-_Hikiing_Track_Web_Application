@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Grand Canyon Loop</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Grand Canyon Loop</h1>
+    <p>
+        <b>Difficulty:</b> Morderate <br>
+        <b>Trail Type:</b> Bushwalk / Hiking <br>
+        <b>Location: </b> Blackheath, NSW, Australia​
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/Evans_lookout_blue_mountains.jpg' %}" alt="Grand Canyon Loop" width="672" height="378">
+    </figure>
+
+    <p>
+        The Grand Canyon Loop in the Blue Mountains National Park is a 6.3 km circuit that immerses hikers in a lush,
+        prehistoric landscape of sandstone cliffs, cascading waterfalls, and fern-lined creeks. </p>
+    <p>
+        Beginning near Evans Lookout in Blackheath, the trail descends into a narrow canyon, offering a serene journey
+        through ancient rainforest and unique rock formations. </p>
+    <p>
+        The path includes numerous steps and short steep sections, making it a moderately challenging hike that
+        typically takes 3 to 4 hours to complete. Well-maintained and clearly signposted, the trail is suitable for
+        hikers with a reasonable level of fitness. </p>
+    <p>
+        Highlights include tranquil waterfalls, moss-covered walls, and the chance to spot native wildlife in their
+        natural habitat. </p>
+    <p>
+        For an optimal experience, it's recommended to hike the loop clockwise, allowing for a gradual ascent and the
+        best vantage points of the canyon's stunning features. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>One of the best loops in the Blue Mountains</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>Perfect length and difficulty - enough to feel like you’ve had a solid hike without being exhausting. The
+            sound of water flowing through the canyon and the peaceful setting make this trail really special. Highly
+            recommended!</p>
+        <p><i>- Mark W.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Beautiful, but busier than expected</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>The trail itself is gorgeous — waterfalls, mossy walls, and cool canyon vibes. But it was more crowded than
+            I thought for a weekday. Still a great hike, just be ready to share the path with other nature lovers.</p>
+        <p><i>- Charles B.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>“Absolutely magical hike”</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This trail blew me away - it felt like stepping into another world. Lush greenery, ferns, and little
+            waterfalls at every turn. The stone steps and winding paths make it feel like a true adventure. Took us
+            about 3.5 hours with plenty of photo stops.</p>
+        <p><i>- Liam K.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Stunning scenery, but bring good shoes</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Loved the canyon and rainforest atmosphere — it’s cooler down there which was a nice break from the sun. Some
+            of the stone steps can be slippery, so wear proper hiking shoes. Going clockwise was a good tip — the climb
+            out was more gradual.</p>
+        <p><i>- Taylor K.</i>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

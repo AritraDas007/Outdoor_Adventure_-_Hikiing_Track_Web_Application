@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Barrenjoey Lighthouse Walk</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <h1>Barrenjoey Lighthouse Walk</h1>
+    <p>
+        <b>Difficulty:</b> Easy to Moderate <br>
+        <b>Trail Type:</b> Return / Herigate Walk <br>
+        <b>Location: </b> Palm Beach, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/barrenjoey-lighthouse-07.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672"
+            height="378">
+    </figure>
+
+    <p> The Barrenjoey Lighthouse Walk is a short but rewarding 2.5 km return trail that leads to the historic sandstone
+        lighthouse overlooking Palm Beach and Broken Bay. </p>
+    <p> Starting from Station Beach car park, the track offers two route options - the steep Smugglers Track or the more
+        gradual Access Trail. </p>
+    <p> The walk takes about 30 to 45 minutes return and is suitable for all fitness levels, with benches and viewing
+        platforms along the way. </p>
+    <p> At the top, visitors enjoy panoramic coastal views, historic buildings, and the chance to spot dolphins or
+        migrating whales in season. </p>
+    <p> Early mornings or late afternoons are ideal for photography and avoiding crowds. </p>
+
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Stunning views and great atmosphere</strong></p>
+                <div class="stars">★★★★★</div>
+        <p>This walk is absolutely worth it! We took the Access Trail up and the Smugglers Track down - perfect mix of
+            easy and challenging. The views from the top are breathtaking, especially around sunset. We even saw a pod
+            of dolphins! A must-do if you're in Palm Beach.</p>
+        <p><i>- Olivia T.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Lovely walk, a bit steep in parts</strong></p>
+          <div class="stars">★★★★☆</div>
+        <p>Great short hike with rewarding views at the top. The lighthouse is beautiful and the history behind it is
+            fascinating. Smugglers Track was quite steep, so I'd recommend proper shoes. Plenty of places to rest along
+            the way. Will come back again in whale season!</p>
+        <p><i>- Jasmine L.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Nice but busy on weekends</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>Scenic and enjoyable walk, but gets pretty packed, especially on weekends. Parking was a bit tricky. Still,
+            the views made it worthwhile. Bring water and a camera - the lighthouse and coastline are stunning.</p>
+        <p><i>- Marcus D.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Easy walk with a big payoff</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>This is a great trail for families or casual walkers. The Access Trail was gentle and easy to follow, and
+            the lookout points made for awesome photos. It wasn’t too crowded in the early morning. Loved the sea breeze
+            at the top!</p>
+        <p><i>- Daniel T.</i>
+    </div>
+
+
+    <!-- add reviews and comments buttons -->
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

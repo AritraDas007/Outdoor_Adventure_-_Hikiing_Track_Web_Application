@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mount Kusciuszko Summit Walk</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Mount Kusciuszko Summit Walk</h1>
+    <p>
+        <b>Difficulty:</b> Moderate <br>
+        <b>Trail Type:</b> Return / Alping Hike <br>
+        <b>Location: </b> Thredbo, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/1800-mt-kosciuszko-charlotte-pass-sunset.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672" height="378">
+    </figure>
+
+    <p> The Mount Kosciuszko Summit Walk is a 13 km return trail from Thredbo to the highest peak in Australia, offering
+        sweeping alpine vistas and wildflower-dotted meadows in summer. </p>
+    <p> Accessible via the Kosciuszko Express Chairlift, the trail begins at the top station and follows a gently
+        undulating path to the summit. </p>
+    <p> Suitable for walkers of moderate fitness, the hike takes around 4 to 5 hours round-trip and features
+        well-maintained gravel paths and metal walkways. </p>
+    <p> Along the way, hikers can admire Lake Cootapatamba, Australia’s highest lake, and spot native alpine wildlife.
+    </p>
+    <p> Due to snow cover, the walk is best tackled between late October and April. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Top of Australia – Worth Every Step</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>Incredible experience walking to the highest point in the country. The views are amazing from start to
+            finish, and the trail is really well maintained. We were lucky to catch it on a clear, sunny day. An
+            absolute must-do!</p>
+        <p><i>- Ellie M.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Beautiful alpine walk</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>The trail is mostly easy, with just a few slightly steep parts. Wildflowers were in full bloom and made the
+            whole hike feel magical. A bit windy at the top, so bring a jacket even in summer.</p>
+        <p><i>- Jason L.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Well worth the effort</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>I’m not a seasoned hiker, but this was very doable. Using the chairlift makes a big difference. The scenery
+            is unreal — rolling hills, alpine streams, and Lake Cootapatamba was a highlight. Just pace yourself and
+            enjoy!</p>
+        <p><i>- Priya T.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Busy but breathtaking</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>The trail was quite crowded when we went in January, but the views still made it worthwhile. Definitely not a
+            wilderness hike, but a fantastic way to experience the Snowy Mountains. Great for families too.</p>
+        <p><i>- Sarah K.</i></p>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

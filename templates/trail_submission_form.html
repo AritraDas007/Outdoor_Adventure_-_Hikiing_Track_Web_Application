@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Trail Submission Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h2>Trail Submission Form</h2>
+
+  <form action="{% url 'trail_submission' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <label for="trailName">Trail Name:*</label><br />
+    <input type="text" id="trailName" name="trailName" placeholder="Enter trail name" />
+    <div class="error" id="nameError"></div><br />
+
+    <label for="location">Location:*</label><br />
+    <input type="text" id="location" name="location" placeholder="Enter location of the trail" />
+    <div class="error" id="locationError"></div><br />
+
+    <label for="distance">Distance (km):*</label><br />
+    <input type="text" id="distance" name="distance" placeholder="Enter distance of the trail" />
+    <div class="error" id="distanceError"></div><br />
+
+    <label for="elevation">Elevation Gain (m):*</label><br />
+    <input type="text" id="elevation" name="elevation" placeholder="Enter the elevation gain of the trail" />
+    <div class="error" id="elevationError"></div><br />
+
+    <label for="difficulty">Difficulty Level:*</label><br />
+    <select id="difficulty" name="difficulty">
+      <option value="" selected disabled>Select</option>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+    <div class="error" id="difficultyError"></div><br />
+
+    <label for="trailType">Trail Type:*</label><br />
+    <select id="trailType" name="trailType">
+      <option value="" selected disabled>Select</option>
+      <option>Loop</option>
+      <option>Out & Back</option>
+      <option>Point-to-Point</option>
+    </select>
+    <div class="error" id="trailError"></div><br />
+
+    <label for="estimatedTime">Estimated Time:*</label><br />
+    <input type="text" id="estimatedTime" name="estimatedTime" placeholder="Enter the estimated time to complete the trail" />
+    <div class="error" id="estError"></div><br />
+
+    <label for="gps">GPS Coordinates:</label><br />
+    <input type="text" id="gps" name="gps" placeholder="[latitude, longitude]" />
+    <div class="error" id="gpsError"></div><br />
+
+    <label for="startEnd">Trail Start / End Point:</label><br />
+    <input type="text" id="startEnd" name="startEnd" placeholder="Enter trail start and end points" />
+    <div class="error" id="sError"></div><br />
+
+    <label for="conditions">Trail Conditions:</label><br />
+    <select id="conditions" name="conditions">
+      <option value="" selected disabled>Select</option>
+      <option>Muddy</option>
+      <option>Rocky</option>
+      <option>Icy</option>
+      <option>Snowy</option>
+      <option>Dry</option>
+      <option>Wet</option>
+      <option>Hilly</option>
+      <option>Steep</option>
+    </select>
+    <div class="error" id="condError"></div><br />
+
+    <label for="accessibility">Accessibility Information:</label><br />
+    <select id="accessibility" name="accessibility">
+      <option value="" selected disabled>Select</option>
+      <option>Wheelchair Accessible</option>
+      <option>Child-Friendly</option>
+      <option>Dog-Friendly</option>
+      <option>Permit</option>
+    </select>
+    <div class="error" id="accessibilityError"></div><br />
+
+    <label for="photos">Upload Photos:</label><br />
+    <input type="file" id="photos" name="photos" accept="image/*" multiple />
+    <div class="error" id="photoError"></div><br />
+
+    <label for="notes">User Notes:</label><br />
+    <textarea id="notes" name="notes" rows="4" cols="50" placeholder="Enter any additional notes about the trail"></textarea>
+    <div class="error" id="noteError"></div><br />
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+  </form>
+
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'JS/trail_submission_validation.js' %}"></script>
+{% endblock %}

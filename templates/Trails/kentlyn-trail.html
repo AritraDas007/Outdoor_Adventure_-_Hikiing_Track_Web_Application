@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Keith Longhurst Reserve</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Keith Longhurst Reserve</h1>
+    <p>
+        <b>Difficulty:</b> Easy <br>
+        <b>Trail Type:</b> Bushwalk / Hiking <br>
+        <b>Location: </b> Kentlyn, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/kentlyn.jpg' %}" alt="Kentlyn Longhurst Reserve" width="672" height="378">
+    </figure>
+
+    <p>
+        Keith Longhurst Reserve offers a peaceful bushwalk through scenic Australian bushland. This natural escape
+        features a variety of trails, including paths that follow the Georges River via Old Ford Road or lead to The
+        Basin.
+    </p>
+    <p>
+        Expect incredible views, a small waterfall, and a natural swimming hole. The trails are unsealed with some loose
+        and rocky surfaces. A long, winding staircase near the bottom adds a little challenge. Still, it rewards you
+        with river access and picturesque lookout points.
+    </p>
+    <p>
+        At The Basin, you'll enjoy breathtaking river views and bushland surroundings. Some parts of the trail pass near
+        cliff edges, so caution is advised—especially as there are no fences in these areas.
+    </p>
+    <p>
+        Along the way, you'll see abundant native flora, including vibrant flowers and tall trees. Distant hills form a
+        beautiful backdrop, and as you descend, the peaceful sound of flowing water adds to the relaxing vibe.
+    </p>
+    <p>
+        The reserve is also home to many native animals, making it an excellent spot for nature lovers and
+        photographers. Whether you're here for a short walk, a quiet spot to relax, or to explore new bushland trails,
+        Keith Longhurst Reserve is a fantastic destination.
+    </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+
+    <div class="review">
+        <p><strong>Hidden gem close to the suburbs</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>Such a peaceful walk! I couldn’t believe how close this was to home. The Basin is beautiful, and the natural
+            swimming hole was a bonus. Great for families or solo hikers wanting to unwind in nature.</p>
+        <p><i>- Nina F.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Relaxing bushwalk with great views</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Easy to follow trail with lovely river views and lots of wildflowers. The staircase was a bit steep but
+            totally worth it for the scenery at the bottom. Take your time and watch your step on the rocky parts.</p>
+        <p><i>- David K.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Perfect for a quiet nature escape</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>We visited on a weekday and had the place almost to ourselves. The sound of the river, the birds, and the
+            rustling trees — so calming. It’s not difficult but still feels like a real bush experience. Bring a picnic!
+        </p>
+        <p><i>- Emily J.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Pretty walk, but not well signed</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>Beautiful spot and a nice short walk, but we found the signage a bit lacking in some places. Still had a
+            great time and found a few quiet spots to sit and enjoy the view. Definitely coming back.</p>
+        <p><i>- Leo S.</i></p>
+    </div>
+
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

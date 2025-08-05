@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Outdoor Adventure Hike Tracker
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>Outdoor Adventure and Hike Tracker</h1>
+  <h2>Discover your Adventure</h2>
+
+  <!-- Search bar -->
+  <div class="search-container">
+   <form class="search-form" action="{% url 'search_by_name' %}" method="GET">
+      <input type="text" name="search" placeholder="Search for trails..." />
+      <button type="filter" class="filter-btn">Search</button>
+      <!-- <a href="{% url 'filter' %}" class="filter-btn">Submit</a> -->
+    </form>
+  </div>
+
+  <!-- Content boxes -->
+  <!-- Popular Hikes Section -->
+  <section class="content-section">
+    <h3>Popular Hikes</h3>
+    <div class="content-boxes">
+      <div class="content-box">
+        <img src="{% static 'Images/kentlyn.jpg' %}" alt="Kentlyn Longhurst Reserve" class="box-image" />
+        <h4><a href="{% url 'kentlyn' %}" class="trail-link">Kentlyn Longhurst Reserve</a></h4>
+        <p>A 3.4 km bushwalk through diverse bushland leading to a tranquil swimming hole and waterfall at The Basin.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/Evans_lookout_blue_mountains.jpg' %}" alt="Grand Canyon Loop" class="box-image" />
+        <h4><a href="{% url 'grand_canyon' %}" class="trail-link">Grand Canyon Loop</a></h4>
+        <p>A scenic 6.3 km circuit near Blackheath featuring lush rainforest, sandstone cliffs, and waterfalls.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/lockleys-pylon-walking-track.avif' %}" alt="Lockleys Pylon walking track" class="box-image" />
+        <h4><a href="{% url 'locklyes' %}" class="trail-link">Lockleys Pylon walking track</a></h4>
+        <p>A 7 km return hike near Leura offering panoramic views of the Grose Valley and vibrant wildflowers in spring.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/Bouddi-National-Park-1.jpg' %}" alt="Bouddi Coastal Walk" class="box-image" />
+        <h4><a href="{% url 'bouddi' %}" class="trail-link">Bouddi Coastal Walk</a></h4>
+        <p>A picturesque 8.5 km trail along the Central Coast, featuring secluded beaches, dramatic cliffs, and lush rainforest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Biking Trails Section -->
+  <section class="content-section">
+    <h3>Popular Biking Trails</h3>
+    <div class="content-boxes">
+      <div class="content-box">
+        <img src="{% static 'Images/tommos-loop-and-rocky-ponds-cycling-route-02.jpg' %}" alt="Tommos loop and Rocky Ponds cycling loop" class="box-image" />
+        <h4><a href="{% url 'tommos' %}" class="trail-link">Tommos Loop and Rocky Ponds Cycling Loop</a></h4>
+        <p>A family-friendly mountain biking circuit near Kariong, combining ridge-top views with forested trails suitable for beginners.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/bindarri-aboriginal-culture-01.jpg' %}" alt="Plateau Circuit Loop Trail" class="box-image" />
+        <h4><a href="{% url 'plateau' %}" class="trail-link">Plateau Circuit Loop Trail</a></h4>
+        <p>A tranquil loop trail offering diverse landscapes, from open woodlands to scenic lookouts, ideal for a leisurely bushwalk.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/northernriverstrail.jpg' %}" alt="Northern Rivers Rail Trail" class="box-image" />
+        <h4><a href="{% url 'northern_rivers' %}" class="trail-link">Northern Rivers Rail Trail</a></h4>
+        <p>A developing 132 km multi-use trail in Northern NSW, repurposing old rail corridors to connect towns through tunnels, bridges, and scenic countryside.</p>
+      </div>
+      <div class="content-box">
+        <img src="{% static 'Images/220A7472.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" class="box-image" />
+        <h4><a href="{% url 'burramoko' %}" class="trail-link">Burramoko Ridge (Hanging Rock) Cycle Trail</a></h4>
+        <p>A 10 km return ride from Blackheath leading to the dramatic Hanging Rock, with sweeping views over the Grose Wilderness.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

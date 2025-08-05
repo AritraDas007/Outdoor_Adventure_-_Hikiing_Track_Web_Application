@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  User Profile Form
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <h1>User Profile Form</h1>
+  <form action="../index.html" method="post">
+    <label for="screenName">Screen Name</label><br />
+    <input type="text" id="screenName" name="screenName" placeholder="Enter screen name" /><br /><br />
+
+    <label for="profilePicture">Profile Picture</label><br />
+    <input type="file" id="profilePicture" name="profilePicture" accept="image/*" /><br /><br />
+
+    <label for="location">Location</label><br />
+    <input type="text" id="location" name="location" placeholder="Enter your city." /><br /><br />
+
+    <label for="bio">Bio</label><br />
+    <textarea id="bio" name="bio" rows="4" placeholder="Enter your bio"></textarea><br /><br />
+
+    <label for="activity">Activity Preference</label>
+    <select id="activity" name="activity">
+      <option value="" selected disabled>Select</option>
+      <option value="hiking">Hiking</option>
+      <option value="biking">Biking</option>
+    </select><br /><br />
+
+    <label for="difficulty">Preferred Difficulty Level</label>
+    <select id="difficulty" name="difficulty">
+      <option value="" selected disabled>Select</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select><br /><br />
+
+    <label for="trailType">Favourite Trail Type</label>
+    <select id="trailType" name="trailType">
+      <option value="" selected disabled>Select</option>
+      <option value="loop">Loop</option>
+      <option value="out-back">Out & Back</option>
+      <option value="point-to-point">Point-to-Point</option>
+    </select><br /><br />
+
+    <button type="submit">Save Profile</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,373 @@
+/* merged css from index.css */
+
+/*  (from master.css) */
+:root {
+    --background-colour: #F0EDE5;
+    --background-box: #DCDBA8;
+    --text: #333533;
+    --accent-1: #C4D1C1;
+    --accent-2: #F4EDD7;
+    --focus-colour: #F5EFED;
+    --button-submit: #6FAE97;
+    --button-reset: #FF6961;
+}
+
+/* General Styles (from both files)  */
+* {
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--background-colour);
+    font-family: "Rubik", Arial, sans-serif; /* From master.css */
+    font-size: 100%;
+    color: var(--text);
+}
+
+body {
+    margin-left: 180px; /* From index.css */
+    background-color: #f0ede5; /* From index.css */
+    font-family: "Rubik", Arial, sans-serif; 
+    /* padding: 24px; From index.css  */
+    padding: 2vw; /* Use vw for padding to scale with viewport width */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Rubik", Arial, sans-serif; 
+    color: #2e3c3a; /* From index.css */
+    font-weight: bold; 
+    text-transform: capitalize;
+}
+
+h1, h2 {
+    text-align: center; /* From index.css */
+    font-size: calc(1.5rem + 1vw); /* Scale font size with viewport width */
+}
+
+h3 {
+    font-size: calc(1rem + 0.5vw); /* Scale font size */
+    /* font-size: 22px; From index.css */
+    margin-bottom: 16px; /* From index.css */
+    /* margin-left: 30px; From index.css */
+    margin-left: 2vw; /* Scale margin with viewport */
+}
+
+p, figure {
+    /* margin-left: 30px; /* From index.css */
+    /* margin-right: 30px; */ 
+    margin-left: 2vw;
+    margin-right: 2vw;
+}
+
+
+/*  Navigation (from index.css) */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 180px; 
+    height: 100vh;
+    background-color: #2e3c3a; 
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 12px;
+    font-family: 'Segoe UI', sans-serif; 
+    z-index: 1000;
+}
+
+/* username and date */
+.id_date_box {
+    display: flex;
+    flex-direction: row; 
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.id_date_box input {
+    background-color: #4a6c6f; 
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10.9px;
+    width: 100%;
+    flex: 1; 
+}
+
+/* nav bar */
+.nav-list {
+    list-style: none;
+    width: 100%;
+    padding: 0;
+}
+
+.nav-list li {
+    width: 100%;
+    position: relative;
+}
+
+.nav-list a {
+    display: block;
+    padding: 10px 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-list a:hover {
+    background-color: #4a6c6f;
+}
+
+/* dropdown menu */
+.dropdown {
+    display: none;
+    flex-direction: column;
+    background-color: #3b4e47;
+    border-radius: 5px;
+    padding-left: 12px;
+    margin-top: 4px;
+    list-style: none;
+}
+
+.dropdown a {
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+.dropdown-parent:hover .dropdown {
+    display: flex;
+}
+
+/* Log Out button */
+.logout-btn {
+    display: block;
+    padding: 10px 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 5px;
+    background-color: #1f2a28;
+    transition: background-color 0.3s ease;
+    width: 85%; 
+    margin-top: auto; 
+    margin-bottom: 30px;
+}
+
+.logout-btn:hover {
+    background-color: #3b4e47; 
+}
+
+/* Forms (from master.css, with color changes) */
+form {
+    background-color: white; /* Changed to match content boxes in index.css */
+    padding: 2vw; /* Increased padding for more white space */
+    padding-bottom: 6vw; /* Adjusted to balance bottom space */
+    margin: auto;
+    max-width: 600px;
+    border-radius: 10px;
+}
+
+label {
+    display: inline-block;
+    width: 50%;
+    font-weight: bold;
+    /* padding-bottom: 5px; */
+    padding-bottom: 0.5rem;
+    color: #2e3c3a; /* Changed to match index.css headings */
+    /* font-size: 18px; Increased font size for labels */
+    font-size: calc(0.9rem + 0.3vw); /* Scale font size */
+}
+
+textarea, input, select {
+    /* padding: 10px; */
+    padding: 0.8vw; /* Scale padding */
+    width: 100%;
+    border-radius: 20px;
+    resize: vertical;
+    background: var(--accent-2);
+    border: 1px solid var(--accent-1);
+    color: #555; /* Changed to match index.css text */
+    font-family: "Rubik", Arial, sans-serif;
+    /* font-size: 16px; */
+    font-size: calc(0.9rem + 0.3vw); /* Scale font size */
+    ; /* Added to create spacing between fields */
+}
+
+textarea:focus, input:focus, select:focus {
+    background-color: var(--focus-colour);
+}
+
+
+/* buttons */
+button[type="submit"], button[type="reset"] {
+    float: right;
+    padding-top: 0.6vw;
+    padding-bottom: 0.6vw;
+    padding-left: 1vw; /* Added to ensure text fits well */
+    padding-right: 1vw;
+    width: auto; /* Changed to auto to fit content */
+    min-width: 5rem; /* Ensure a minimum width */
+    border-radius: 20px;
+    font-size: calc(0.8rem + 0.2vw);
+}
+
+button[type="submit"] {
+    background-color: var(--button-submit);
+}
+
+button[type="reset"] {
+    background-color: var(--button-reset);
+    /* margin-right: 5px; */
+    margin-right: 0.5rem;
+}
+
+button[type="submit"]:hover, button[type="reset"]:hover {
+    opacity: 0.8;
+}
+
+/* Homepage Styles (from index.css) */
+/* search bar */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.search-form {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    gap: 8px; 
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    width: 100%;
+    margin: 0;
+}
+
+.search-form input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    color: #2e3c3a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    outline: none;
+}
+
+/* Filter button */
+.filter-btn {
+    padding: 12px 14px; 
+    font-size: 16px; 
+    background-color: #2e3c3a; 
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #4a6c6f; 
+}
+
+ /* Review Button Container */
+.review-btn {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    margin-bottom: 2rem;
+    margin-right: 2vw;
+}
+
+/* Content Sections */
+.content-section {
+    /* margin-bottom: 48px; */
+    margin-bottom: 3rem;
+    padding: 0 2vw;
+}
+
+.content-section h3 {
+  text-align: left; /* Move Popular Hikes and Popular Bikes to the left */
+  margin-left: 2vw; 
+}
+
+/* Content Boxes */
+.content-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* gap: 24px; */
+    gap: 2vw; /* Scale gap */
+    padding-left: 2vw; /* Indent the boxes */
+}
+
+.content-box {
+    background-color: white;
+    border-radius: 8px; /* round corners */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    /* padding: 16px; */
+    padding: 0.8vw; /* Scale padding */
+    text-align: center; /* centre text */
+}
+
+.content-box h4 {
+    color: #2e3c3a;
+    /* font-size: 16px; */
+    /* margin-bottom: 8px; */
+    font-size: calc(0.8rem + 0.2vw); /* Scale font size */
+    margin-bottom: 0.5rem;
+}
+
+.box-image {
+    width: 100%;
+    height: 120px; 
+    object-fit: cover; 
+    border-radius: 5px;
+    /* margin-bottom: 8px; */
+    margin-bottom: 0.5rem;
+}
+
+.content-box p {
+    /* font-size: 13px; */
+    font-size: calc(0.7rem + 0.1vw); /* Scale font size */
+    color: #555;
+    line-height: 1.4;
+}
+
+.content-box .trail-link {
+    color: #2e3c3a; /* Match existing h4 color */
+    text-decoration: none; /* Remove underline from link */
+    transition: color 0.3s ease; /* Smooth color transition on hover */
+}
+
+.content-box .trail-link:hover {
+    color: #4a6c6f; /* Match hover color from nav links for consistency */
+}
+
+.error {
+    color: red;
+    font-size: 0.9rem;
+    }
+
+/* review stars */
+.stars {
+    margin-left: 2vw;
+    margin-bottom: 1vw;
+    font-size: 24px;
+    color: orange;
+}
+

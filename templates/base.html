@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      {% block title %}
+        lorem ipsum
+      {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}" />
+    <link rel="icon" type="image/x-icon" href="{% static 'Images/favicon.png' %}">
+    {% block extra_head_content %}
+
+    {% endblock %}
+  </head>
+  <body>
+    {% include 'navbar.html' %}
+
+    <main>
+      <!-- this is for authentication redirect (if a logged in user tries to access an admin page this is the error msg -->
+      {% if messages %}
+        <div class="messages">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+        {{ message }}
+        </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}
+
+      {% endblock %}
+    </main>
+
+    <script src="{% static 'JS/required.js' %}"></script>
+    <script>
+      const dateInput = document.getElementById('current-date');
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('en-AU', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+      if (dateInput) dateInput.value = formattedDate;
+    </script>
+
+  {% block script %}
+  
+  {% endblock %}
+
+  </body>
+</html>

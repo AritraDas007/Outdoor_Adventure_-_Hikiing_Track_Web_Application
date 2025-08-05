@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bouddi Coastal Walk</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Bouddi Coastal Walk</h1>
+    <p>
+        <b>Difficulty:</b> Morderate <br>
+        <b>Trail Type:</b> One-way / Coastal Walk <br>
+        <b>Location: </b> Bouddi National Park, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/Bouddi-National-Park-1.jpg' %}" alt="Lockleys Pylong Walking Track" width="672" height="378">
+    </figure>
+
+    <p> The Bouddi Coastal Walk is an 8.5 km one-way trail that hugs the stunning Central Coast coastline, offering
+        breathtaking ocean views, sandstone cliffs, and secluded beaches. </p>
+    <p> Starting at Putty Beach and ending at MacMasters Beach, this well-marked track includes boardwalks, forest
+        paths, and beach stretches. </p>
+    <p> The walk is rated moderate and typically takes 3 to 4 hours to complete, with options to turn back at several
+        points for a shorter trip. </p>
+    <p> Highlights include Gerrin Point Lookout, Maitland Bay, and the historic shipwreck of the S.S. Maitland. </p>
+    <p> It's an ideal hike for those seeking a mix of bushland and coastal scenery, especially during whale migration
+        season. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>A must do for nature lovers!</strong></p>
+         <div class="stars">★★★★★</div>
+        <p>This trail has everything - ocean views, shady bush paths, and peaceful beaches. We spotted whales from
+            Gerrin Point Lookout and had lunch at Maitland Bay. The track is well-maintained and not too crowded. Took
+            us about 4 hours with plenty of stops for photos.</p>
+        <p><i>- Laura M.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Beautiful, but bring water!</strong></p>
+         <div class="stars">★★★★☆</div>
+        <p>Stunning walk with amazing views of the coastline. The boardwalk sections are great, but some parts can get
+            hot and exposed, especially around midday. Definitely bring a hat and plenty of water. The shipwreck was an
+            unexpected highlight!</p>
+        <p><i>- Ben T.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Perfect mix of bush and beach</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>I loved how the walk moved from forest to beach to cliffside. There’s a bit of everything here. We started at
+            Putty Beach and turned back at Maitland Bay - great day trip. Would recommend for anyone who enjoys variety
+            in their hikes.</p>
+        <p><i>- Sophie K.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Good, but longer than expected</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>We underestimated how long it would take with the heat and sand. Beautiful scenery but not an easy stroll -
+            it’s a proper hike. Worth it, just make sure you're prepared.</p>
+        <p><i>- Daniel H.</i>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

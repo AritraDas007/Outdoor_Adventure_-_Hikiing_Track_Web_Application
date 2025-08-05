@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Trail Search
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+    <h1>Search for a Trail</h1>
+
+    <form id="trailSearch" action="{% url 'trail_search' %}" method="GET">
+
+        <!-- Trail search bar -->
+        <input type="text" id="searchInput" placeholder="Search for a trail"><br><br>
+
+        <!-- Trail Name -->
+        <label for="name">Trail Name:</label><br>
+        <input type="text" id="trailName" name="trailName" placeholder="Enter Trail Name"><br>
+        <span id="trailNameError" class="error"></span><br>
+
+        <!-- Location input -->
+        <label for="location">Location:</label><br>
+        <input type="text" id="locationFilter" name="location" placeholder="Enter Location"><br>
+        <span id="locationFilterError" class="error"></span><br>
+
+        <!-- Difficulty Level Dropdown Menu -->
+        <label for="diffuculty">Difficulty:</label><br>
+        <select id="difficultyFilter" name="difficulty">
+            <option value="">Select Difficulty</option>
+            <option value="easy">Beginner</option>
+            <option value="medium">Intermediate</option>
+            <option value="hard">Advanced</option>
+        </select><br>
+        <span id="difficultyFilterError" class="error"></span><br>
+
+        <!-- Minimum and Maximum distance inputs -->
+        <label for="distance">Distance Range:</label><br>
+        <input type="number" id="minDistance" name="minDistance" placeholder="Minimum Distance (km)" min="0" step="1">
+        <span id="minDistanceError" class="error"></span><br>
+
+        <input type="number" id="maxDistance" name="maxDistance" placeholder="Maximum Distance (km)" min="0" step="1">
+        <span id="maxDistanceError" class="error"></span><br><br>
+
+        <!-- Trail Type Dropdown Menu -->
+        <label for="type">Trail Type:</label><br>
+        <select id="trailTypeFilter" name="trailType">
+            <option value="">Select Trail Type</option>
+            <option value="loop">Loop</option>
+            <option value="out-and-back">Out & Back</option>
+            <option value="point-to-point">Point-to-Point</option>
+        </select><br><br>
+        <span id="trailTypeFilterError" class="error"></span><br>
+
+        <!-- Submit button -->
+        <button type="submit">Apply Filters</button>
+
+    </form>
+
+    
+    {% endblock %}
+    
+    {% comment %} {% block script %}
+    <script src="{% static 'JS/trail_search_filtering.js' %}"></script>
+    {% endblock %} {% endcomment %}

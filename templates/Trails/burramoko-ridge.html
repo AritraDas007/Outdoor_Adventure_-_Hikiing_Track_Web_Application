@@ -1,0 +1,102 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Burramoko Ridge (Hanging Rock) Cycle Trail</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Burramoko Ridge (Hanging Rock) Cycle Trail</h1>
+    <p>
+        <b>Difficulty:</b> Easy to Morderate <br>
+        <b>Trail Type:</b> Return / Fire Trail (Cycling) <br>
+        <b>Location: </b> Blackheath, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/220A7472.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672" height="378">
+    </figure>
+
+    <p> The Burramoko Ridge Cycle Trail is a 10 km return ride along a fire trail leading to the stunning Hanging Rock
+        lookout in the Blue Mountains. This scenic route offers peaceful bushland riding and ends with dramatic views
+        over the Grose Valley. </p>
+    <p> Starting from Ridgewell Road in Blackheath, the trail follows a relatively flat and wide gravel path through
+        open forest, making it ideal for beginners and casual cyclists. </p>
+    <p> The trail is rated easy to moderate and generally takes 1.5 to 2 hours return. Although the ride is not
+        technically difficult, caution is needed near the cliff edges at the lookout. </p>
+    <p> Highlights include views from Burramoko Head, seasonal wildflowers, and the remote, tranquil feel of the area.
+    </p>
+    <p> The ride is best undertaken during daylight hours in clear weather for maximum safety and visibility. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Peaceful and scenic ride!</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>Absolutely loved this trail! It was a smooth, relaxing ride through quiet bushland, and the view at Hanging
+            Rock is nothing short of spectacular. We took our time and stopped for photos along the way. Great for a
+            weekend adventure without the crowds.</p>
+        <p><i>- Jake P.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Beginner friendly and rewarding</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>The trail is wide and easy to follow, perfect for casual riders. It gets a bit bumpy in parts but nothing
+            too tricky. The lookout at the end is worth every pedal. Just be cautious near the edge - there are no
+            barriers!</p>
+        <p><i>- Amy S.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>“Hidden gem in the Blue Mountains”</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>This is now one of my favourite short trails! Peaceful, well-maintained, and stunning at the end. We went on
+            a weekday and hardly saw anyone else. Highly recommend bringing a camera and taking it slow to enjoy the
+            views and birdlife.</p>
+        <p><i>- Sophie K.</i>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Nice trail, but lookout felt unsafe</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>The ride itself was great and not too difficult, even for someone like me who doesn't cycle often. But the
+            lookout area really needs some fencing or signage. It felt a bit risky getting too close to the edge.</p>
+        <p><i>- Taylor K.</i>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Northern Rivers Rail Trail</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+    
+    <h1>Northen Rivers Rail Trail</h1>
+    <p>
+        <b>Difficulty:</b> Easy to Morderate <br>
+        <b>Trail Type:</b> Linear / Rail Trail (Cycling & Walking) <br>
+        <b>Location: </b> Northen Rivers Region, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/northernriverstrail.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672"
+            height="378">
+    </figure>
+
+    <p> The Northern Rivers Rail Trail is a scenic, family-friendly route that follows a disused railway corridor
+        through the Northern Rivers hinterland. The completed Murwillumbah to Crabbes Creek section spans approximately
+        24 km and offers a safe, smooth path for walking and cycling. </p>
+    <p> Beginning in Murwillumbah, the trail winds past sugarcane fields, farmland, and lush rainforest patches, with
+        features like old tunnels and railway bridges adding a historical charm. </p>
+    <p> The trail is rated easy to moderate and is suitable for all ages and fitness levels. It takes about 1.5 to 2.5
+        hours to cycle the full section one-way, with multiple rest areas and entry points along the route. </p>
+    <p> Highlights include the Burringbar Range Tunnel, rural scenery, and a growing number of cafés and facilities
+        supporting trail users. </p>
+    <p> As additional sections are developed, the trail will connect more communities, making it one of the most
+        exciting rail trail projects in the region. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Peaceful ride through stunning scenery</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>We cycled the full Murwillumbah to Crabbes Creek section and loved every minute. It’s such a relaxing ride,
+            with beautiful countryside and plenty of places to stop and take photos. Great for all ages!</p>
+        <p><i>- Naomi F.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Great trail for beginners and families</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Perfect for an easy day out with the kids. The trail is well maintained, and the old tunnels were a
+            highlight! Bring snacks, as cafés are still a bit spaced out, but we hear more are opening soon.</p>
+        <p><i>- James T.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Lovely walk with historical charm</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>We walked a section near Burringbar and enjoyed the peaceful atmosphere and old railway features. Loved the
+            mix of nature and history. Looking forward to future extensions!</p>
+        <p><i>- Erica D.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Scenic but a bit hot in summer</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>We rode it on a hot day and the open sections were pretty exposed. Still a lovely experience, but best to go
+            early or on a cooler day. The tunnels were nice and cool though!</p>
+        <p><i>- Max R.</i></p>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>

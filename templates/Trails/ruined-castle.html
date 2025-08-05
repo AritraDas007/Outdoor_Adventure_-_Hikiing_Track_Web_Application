@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ruined Castle Walk</title>
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+    
+    <h1>Ruined Castle Walk</h1>
+    <p>
+        <b>Difficulty:</b> Moderate <br>
+        <b>Trail Type:</b> Return / Bushwalk <br>
+        <b>Location: </b> Katoomba, NSW, Australia
+    </p>
+    <h3>Trail Information:</h3>
+
+    <figure>
+        <img src="{% static 'Images/ruined-castle-03.jpg' %}" alt="Burramoko Ridge (Hanging Rock) Cycle Trail" width="672"
+            height="378">
+    </figure>
+
+    <p> The Ruined Castle Walk is a 6.6 km return hike along the scenic Federal Pass, offering panoramic views of the
+        Jamison Valley and dramatic rock formations shaped like a crumbling castle. </p>
+    <p> Starting at the Golden Stairs near Katoomba, the trail winds through eucalyptus forest and passes remnants of
+        historic mining activity before reaching the iconic Ruined Castle rock formation. </p>
+    <p> This moderately challenging trail involves steep stair climbs and uneven terrain, taking around 3 to 4 hours to
+        complete. </p>
+    <p> Hikers are rewarded with 360-degree views from the summit, making it a popular day walk for both locals and
+        tourists. </p>
+    <p> It’s best to bring plenty of water and allow time for breaks, especially on warmer days. </p>
+
+    <!-- reviews section -->
+    <hr style="width: 100%; height: 1px; margin-top: 3vw; background-color: #333533; border: none;">
+
+    <h3>Reviews:</h3>
+    <div class="review">
+        <p><strong>Great hike with epic views</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>Absolutely loved this walk! The views from the top of Ruined Castle are stunning, especially if you catch it
+            on a clear day. The climb up the Golden Stairs was tough, but so worth it.</p>
+        <p><i>- Emily R.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Peaceful and rewarding</strong></p>
+        <div class="stars">★★★★☆</div>
+        <p>Did this walk midweek and hardly saw anyone else. The trail winds through beautiful forest and has a nice mix
+            of challenge and scenery. The view at the top is breathtaking.</p>
+        <p><i>- Damien S.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Lots of stairs, but worth it</strong></p>
+        <div class="stars">★★★☆☆</div>
+        <p>The Golden Stairs section is no joke—my legs were burning! But the walk to Ruined Castle is beautiful and
+            peaceful. Take breaks and you’ll enjoy it more.</p>
+        <p><i>- Chloe T.</i></p>
+    </div>
+
+    <hr style="width: 100%; height: 1px; background-color: #333533; border: none;">
+
+    <div class="review">
+        <p><strong>Perfect half-day adventure</strong></p>
+        <div class="stars">★★★★★</div>
+        <p>We started early and got to the summit before the crowds. The views over the Jamison Valley are unbeatable.
+            Definitely bring water and snacks to enjoy at the top!</p>
+        <p><i>- Nathan J.</i></p>
+    </div>
+
+    <div class="review-btn">
+        <a href="{% url 'review' %}" class="filter-btn">Review</a>
+        <a href="{% url 'comments' %}" class="filter-btn">Comment</a>
+    </div>
+
+    <script>
+        // Set current date after navbar loads
+        const dateInput = document.getElementById("current-date");
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString("en-AU", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+        if (dateInput) dateInput.value = formattedDate;
+    </script>
+</body>
+
+</html>
